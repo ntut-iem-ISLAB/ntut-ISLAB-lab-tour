@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>實驗室 3D 導覽</title>
+<meta name="claude:search" content="臺北科技大學工業工程與管理系三間實驗室的 3D 導覽：運籌管理（精實生產）實驗室、自動化實驗室、機械手臂實驗室，另有數位雙生構想。這是一頁捲動敘事的 3D 網站：往下捲，鏡頭會連續飛過每間實驗室、停在每項設備前，大標題和說明直接浮在畫面上，並附實際照片；也可以打開目錄跳到任一站、自動播放，或切到自由探索用手指、滑鼠旋轉縮放。黑底加格線地面、像機器人模擬軟體視窗的沉浸式展示頁，也可稱為虛擬實驗室導覽、lab tour、scrollytelling、digital showroom。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!--
+  版面由下往上疊：
+    #stage    3D 畫面（整個視窗）
+    #veil     深色漸層，讓放文字的那一側讀得清楚
+    #fade     換實驗室時整個畫面淡出淡入（透明度由 js 設定）
+    #scroller 原生捲動區。裡面只有一條很高的 #track，捲到哪裡決定鏡頭和文字演到哪裡；滑鼠拖曳旋轉也是掛在它上面
+    #pins     設備編號
+    #story    每一段的文字（js/main.js 依 data/labs.js 產生 <section class="sec">）
+    其餘      上方小選單、右側進度、自由探索的工具列、目錄、提示
+  #app 的 data-mode：story（跟著捲動看導覽）或 explore（自由探索，文字收起來）
+-->
+<div id="app" data-mode="story">
+
+  <main id="stage">
+    <canvas id="scene" aria-label="實驗室 3D 場景"></canvas>
+    <div id="fallback">這台裝置無法顯示 3D 畫面。請改用新版的 Chrome、Safari 或 Edge。往下捲仍然可以看每一站的說明。</div>
+  </main>
+  <div id="veil" aria-hidden="true"></div>
+  <div id="fade" aria-hidden="true"></div>
+
+  <div id="scroller" tabindex="0" aria-label="往下捲動看導覽"><div id="track"></div></div>
+  <div id="pins"></div>
+  <div id="story"></div>
+
+  <header class="top" id="top">
+    <button class="brand" id="btn-home" aria-label="回到開頭"><b>NTUT IEM</b><span>實驗室導覽</span></button>
+    <nav class="acts" aria-label="功能">
+      <button class="act" id="btn-over" aria-haspopup="dialog">目錄</button>
+      <button class="act" id="btn-auto" aria-pressed="false">自動播放</button>
+      <button class="act" id="btn-explore" aria-pressed="false">自由探索</button>
+    </nav>
+  </header>
+
+  <!-- 右側進度：四間實驗室，每項設備一格。內容由 js 產生 -->
+  <nav class="rail" id="rail" aria-label="章節"></nav>
+
+  <!-- 自由探索時才出現 -->
+  <nav class="xlabs" id="xlabs" aria-label="切換實驗室"></nav>
+  <div class="xcap" id="xcap"><b id="xcap-n"></b><span id="xcap-t"></span></div>
+  <div class="xshots" id="xshots" aria-label="這項設備的實際照片"></div>
+  <div class="tools" id="tools">
+    <p class="hint">拖曳旋轉・滾輪或雙指縮放・點編號看設備</p>
+    <button class="tool" data-do="here">鏡頭回到這一站</button>
+    <button class="tool" data-do="top">俯視圖</button>
+    <button class="tool" data-do="spin" aria-pressed="false">自動環繞</button>
+    <button class="tool" data-do="pause" aria-pressed="false">暫停設備動畫</button>
+    <button class="tool primary" data-do="story">回到導覽</button>
+  </div>
+
+  <!-- 座標軸指示：方向由 js 依鏡頭更新 -->
+  <div class="gizmo" id="gizmo" aria-hidden="true"><svg viewBox="-30 -30 60 60"><g></g></svg><span>格線 1 m</span></div>
+
+  <p class="cue" id="cue" aria-hidden="true"><span>往下捲動</span><i></i></p>
+
+  <div class="over" id="over" role="dialog" aria-label="目錄" hidden></div>
+  <p class="toast" id="toast" role="status"></p>
+</div>
+
+<dialog id="zoom" aria-label="設備照片"><img id="zoom-img" alt=""><p id="zoom-cap"></p><button type="button" id="zoom-close">關閉</button></dialog>
+
+<script type="importmap">
+{"imports":{"three":"./vendor/three/three.module.min.js"}}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
