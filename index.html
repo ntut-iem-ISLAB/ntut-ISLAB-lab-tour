@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>實驗室 3D 導覽</title>
-<meta name="claude:search" content="臺北科技大學工業工程與管理系三間實驗室的 3D 導覽：運籌管理（精實生產）實驗室、自動化實驗室、機械手臂實驗室，另有數位雙生構想。這是一頁捲動敘事的 3D 網站：往下捲，鏡頭會連續飛過每間實驗室、停在每項設備前，大標題和說明直接浮在畫面上，並附實際照片；也可以打開目錄跳到任一站、自動播放，或切到自由探索用手指、滑鼠旋轉縮放。黑底加格線地面、像機器人模擬軟體視窗的沉浸式展示頁，也可稱為虛擬實驗室導覽、lab tour、scrollytelling、digital showroom。">
+<title>ISLab 實驗空間 3D 導覽｜北科大工管系智慧型製造系統實驗室</title>
+<meta name="description" content="北科大工管系智慧型製造系統實驗室（ISLab）所管轄的運籌管理、自動化及機械手臂實驗空間之 3D 導覽，另含數位雙生研究構想。">
+<meta property="og:title" content="ISLab 實驗空間 3D 導覽">
+<meta property="og:description" content="探索北科大工管系智慧型製造系統實驗室（ISLab）管轄的三間實驗室與數位雙生研究構想。">
+<meta name="claude:search" content="臺北科技大學工業工程與管理系智慧型製造系統實驗室（ISLab）所管轄的三間實驗室之 3D 導覽（非全系實驗室總覽）：運籌管理（精實生產）實驗室、自動化實驗室、機械手臂實驗室，另有數位雙生構想。這是一頁捲動敘事的 3D 網站：往下捲，鏡頭會連續飛過每間實驗室、停在每項設備前，大標題和說明直接浮在畫面上，並附實際照片；也可以打開目錄跳到任一站、自動播放，或切到自由探索用手指、滑鼠旋轉縮放。黑底加格線地面、像機器人模擬軟體視窗的沉浸式展示頁，也可稱為虛擬實驗室導覽、lab tour、scrollytelling、digital showroom。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="css/style.css">
@@ -25,7 +28,7 @@
 <div id="app" data-mode="story">
 
   <main id="stage">
-    <canvas id="scene" aria-label="實驗室 3D 場景"></canvas>
+    <canvas id="scene" aria-label="ISLab 管轄實驗空間的 3D 場景"></canvas>
     <div id="fallback">這台裝置無法顯示 3D 畫面。請改用新版的 Chrome、Safari 或 Edge。往下捲仍然可以看每一站的說明。</div>
   </main>
   <div id="veil" aria-hidden="true"></div>
@@ -36,7 +39,7 @@
   <div id="story"></div>
 
   <header class="top" id="top">
-    <button class="brand" id="btn-home" aria-label="回到開頭"><b>NTUT IEM</b><span>實驗室導覽</span></button>
+    <button class="brand" id="btn-home" aria-label="回到開頭"><b>ISLab</b><span>實驗空間導覽</span></button>
     <nav class="acts" aria-label="功能">
       <button class="act" id="btn-over" aria-haspopup="dialog">目錄</button>
       <button class="act" id="btn-auto" aria-pressed="false">自動播放</button>
@@ -44,11 +47,11 @@
     </nav>
   </header>
 
-  <!-- 右側進度：四間實驗室，每項設備一格。內容由 js 產生 -->
+  <!-- 右側進度：三間實驗室及數位雙生構想，每項設備一格。內容由 js 產生 -->
   <nav class="rail" id="rail" aria-label="章節"></nav>
 
   <!-- 自由探索時才出現 -->
-  <nav class="xlabs" id="xlabs" aria-label="切換實驗室"></nav>
+  <nav class="xlabs" id="xlabs" aria-label="切換 ISLab 管轄實驗空間與研究構想"></nav>
   <div class="xcap" id="xcap"><b id="xcap-n"></b><span id="xcap-t"></span></div>
   <div class="xshots" id="xshots" aria-label="這項設備的實際照片"></div>
   <div class="tools" id="tools">
@@ -65,7 +68,7 @@
 
   <p class="cue" id="cue" aria-hidden="true"><span>往下捲動</span><i></i></p>
 
-  <div class="over" id="over" role="dialog" aria-label="目錄" hidden></div>
+  <div class="over" id="over" role="dialog" aria-label="ISLab 導覽目錄" hidden></div>
   <p class="toast" id="toast" role="status"></p>
 </div>
 

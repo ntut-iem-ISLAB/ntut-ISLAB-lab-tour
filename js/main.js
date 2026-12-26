@@ -85,12 +85,12 @@ function buildStory() {
     const L = LABS[S.lab], sec = el('section', 'sec sec-' + S.kind), box = el('div', 'sec-in'), eye = el('p', 'eyebrow');
     sec.dataset.id = S.id; sec.setAttribute('aria-hidden', 'true');
     if (S.kind === 'hero') {
-      eye.append(el('b', '', 'NTUT IEM'), el('i', '', '臺北科技大學 工業工程與管理系'));
+      eye.append(el('b', '', 'NTUT IEM'), el('i', '', '智慧型製造系統實驗室'));
       const cta = el('div', 'cta'), b1 = el('button', 'btn', '開始導覽'), b2 = el('button', 'btn ghost', '自由探索');
       b1.onclick = () => jump(1); b2.onclick = () => setMode('explore'); cta.append(b1, b2);
-      box.append(eye, el('h1', 'hl', '走進三間實驗室'), el('p', 'body', `運籌管理、自動化、機械手臂，再加上一個數位雙生的構想。往下捲，鏡頭會帶你走過 ${TOTAL} 站。`), cta);
+      box.append(eye, el('h1', 'hl', '走進 ISLab'), el('p', 'body', `本導覽僅涵蓋北科大工管系 ISLab 管轄的三間實驗室：運籌管理、自動化與機械手臂，另含數位雙生研究構想。往下捲，探索 ${TOTAL} 個導覽站。`), cta);
     } else if (S.kind === 'lab') {
-      if (S.lab === 'twin') eye.append(el('b', '', '延伸構想')); else eye.append(el('b', '', '實驗室 ' + pad2(ORDER.indexOf(S.lab) + 1)), el('span', '', '/ ' + pad2(ORDER.length - 1)));   // 數位雙生不是第四間實驗室
+      if (S.lab === 'twin') eye.append(el('b', '', 'ISLab 研究構想')); else eye.append(el('b', '', 'ISLab 管理空間 ' + pad2(ORDER.indexOf(S.lab) + 1)), el('span', '', '/ ' + pad2(ORDER.length - 1)));   // 數位雙生不是第四間實驗室
       // 地點那一行在「·」斷開，換行時不會把一個詞切成兩半
       const where = el('p', 'where'); for (const part of L.where.split(/\s*[·・]\s*/)) where.append(el('span', '', part));
       box.append(eye, el('h2', 'hl', L.name), where, el('p', 'body', L.desc), el('p', 'note', L.note));
@@ -104,16 +104,16 @@ function buildStory() {
         box.append(shots);
       }
     } else {
-      eye.append(el('b', '', '導覽結束'));
+      eye.append(el('b', '', 'ISLab 導覽結束'));
       const cta = el('div', 'cta'), b1 = el('button', 'btn', '回到開頭'), b2 = el('button', 'btn', '自由探索'), b3 = el('button', 'btn ghost', '打開目錄');
       b1.onclick = () => jump(0); b2.onclick = () => setMode('explore'); b3.onclick = () => toggleOver(true); cta.append(b1, b2, b3);
-      box.append(eye, el('h2', 'hl', '導覽到這裡'), el('p', 'body', '想再看一次可以回到開頭，也可以切到自由探索，自己轉動鏡頭看每個角落。'), cta);
+      box.append(eye, el('h2', 'hl', 'ISLab 導覽到這裡'), el('p', 'body', '已完成 ISLab 管轄實驗空間與研究構想的導覽。回到開頭再次參觀，或切換自由探索，查看各空間與設備。'), cta);
     }
     S.read = clamp(2 + box.querySelector('.hl').textContent.length / 7 + box.querySelector('.body').textContent.length / 7, 5, 16);     // 讀完這一段大約要幾秒
     sec.append(box); storyEl.append(sec); S.el = sec; S.inEl = box; S.v = -1;
   }
 }
-// 右側進度：四間實驗室，每項設備一格
+// 右側進度：三間實驗室及數位雙生構想，每項設備一格
 // 自由探索時，上方一排實驗室按鈕，隨時可以跳到另一間
 function buildXlabs() {
   for (const lab of ORDER) { const b = el('button', '', LABS[lab].name.replace(/實驗室$|（.*）$/g, '')); b.type = 'button'; b.dataset.lab = lab; b.onclick = () => jump(indexOf(lab)); $('xlabs').append(b); }
@@ -270,7 +270,7 @@ if (reduceMotion) $('tools').querySelector('[data-do="pause"]').setAttribute('ar
 /* ───────── 目錄（縮圖總覽） ───────── */
 function buildOver() {
   const head = el('div', 'over-head'), x = el('button', 'act', '關閉'); x.onclick = () => toggleOver(false);
-  head.append(el('h2', '', '目錄'), x); overEl.append(head);
+  head.append(el('h2', '', 'ISLab 導覽目錄'), x); overEl.append(head);
   for (const lab of ORDER) {
     const L = LABS[lab], sec = el('section'), h3 = el('h3', '', L.name), grid = el('div', 'grid'), i0 = indexOf(lab);
     h3.append(el('small', '', L.spots.length + (lab === 'twin' ? ' 個步驟' : ' 站')));
