@@ -88,7 +88,7 @@ function buildStory() {
       eye.append(el('b', '', 'NTUT IEM'), el('i', '', '智慧型製造系統實驗室'));
       const cta = el('div', 'cta'), b1 = el('button', 'btn', '開始導覽'), b2 = el('button', 'btn ghost', '自由探索');
       b1.onclick = () => jump(1); b2.onclick = () => setMode('explore'); cta.append(b1, b2);
-      box.append(eye, el('h1', 'hl', '走進 ISLab'), el('p', 'body', `本導覽僅涵蓋北科大工管系 ISLab 管轄的三間實驗室：運籌管理、自動化與機械手臂，另含數位雙生研究構想。往下捲，探索 ${TOTAL} 個導覽站。`), cta);
+      box.append(eye, el('h1', 'hl', '走進 ISLab'), el('p', 'body', `本導覽涵蓋北科工管 ISLab 管轄的三間實驗室：運籌管理、自動化與機械手臂，並展示實驗室目前之數位雙生研究構想。`), cta);
     } else if (S.kind === 'lab') {
       if (S.lab === 'twin') eye.append(el('b', '', 'ISLab 研究構想')); else eye.append(el('b', '', 'ISLab 管理空間 ' + pad2(ORDER.indexOf(S.lab) + 1)), el('span', '', '/ ' + pad2(ORDER.length - 1)));   // 數位雙生不是第四間實驗室
       // 地點那一行在「·」斷開，換行時不會把一個詞切成兩半
